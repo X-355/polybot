@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-11-28 23:23:03",
+ "updated_utc": "2026-11-28 23:53:05",
  "stake_per_trade_usd": 10.0,
  "fee_coef": 0.05,
  "edge": 0.02,
@@ -8,50 +8,50 @@
   "verdict": {
    "state": "collecting",
    "stats": {
-    "mean": -1.0427,
-    "lo": -1.0512,
-    "hi": -1.0342,
-    "n": 3,
-    "windows": 3
+    "mean": -1.0335,
+    "lo": -1.0524,
+    "hi": -1.0146,
+    "n": 4,
+    "windows": 4
    },
    "activity": {
-    "windows": 266,
-    "trades": 3,
-    "expected": 13.0,
-    "ratio": 0.23
+    "windows": 272,
+    "trades": 4,
+    "expected": 13.3,
+    "ratio": 0.3
    },
-   "text": "Collecting: 3 of 300 trades needed before any verdict. Activity check on 2026-12-11: 3 trades so far vs about 13 expected from the backtest."
+   "text": "Collecting: 4 of 300 trades needed before any verdict. Activity check on 2026-12-11: 4 trades so far vs about 13 expected from the backtest."
   },
   "conservative": {
-   "mean": -1.0427,
-   "lo": -1.0512,
-   "hi": -1.0342,
-   "n": 3,
-   "windows": 3
+   "mean": -1.0335,
+   "lo": -1.0524,
+   "hi": -1.0146,
+   "n": 4,
+   "windows": 4
   },
   "controls": {
    "favourite": {
-    "mean": 0.1348,
-    "lo": -0.0313,
-    "hi": 0.3008,
-    "n": 3,
-    "windows": 3
+    "mean": -0.1507,
+    "lo": -0.7223,
+    "hi": 0.421,
+    "n": 4,
+    "windows": 4
    },
    "coin_flip": {
-    "mean": -0.4545,
-    "lo": -0.5408,
-    "hi": -0.3681,
-    "n": 3,
-    "windows": 3
+    "mean": 0.2363,
+    "lo": -1.119,
+    "hi": 1.5916,
+    "n": 4,
+    "windows": 4
    }
   },
-  "stake_fits_at_best_ask_pct": 33.3,
+  "stake_fits_at_best_ask_pct": 25.0,
   "excluded_trades": 6,
   "excluded_reason": "trades without a measured order-book delay (before 27 Nov 2026 ~16:00 UTC) or with delay over 2 s",
   "checks": {
-   "total": 760,
-   "trade": 3,
-   "no_trade": 529,
+   "total": 772,
+   "trade": 4,
+   "no_trade": 540,
    "skipped": 228,
    "skipped_reasons": {
     "price feed stale": 228
@@ -59,35 +59,35 @@
   }
  },
  "overall": {
-  "trades": 3,
+  "trades": 4,
   "wins": 0,
   "win_rate": 0.0,
-  "avg_price": 0.1267,
-  "staked_usd": 30.0,
-  "pnl_usd": -31.31,
-  "return_pct": -104.37,
-  "return_1s_pct": -104.3
+  "avg_price": 0.31,
+  "staked_usd": 40.0,
+  "pnl_usd": -41.38,
+  "return_pct": -103.45,
+  "return_1s_pct": -103.38
  },
  "overall_including_excluded": {
-  "trades": 9,
+  "trades": 10,
   "wins": 6,
-  "win_rate": 0.6667,
-  "avg_price": 0.43,
-  "staked_usd": 90.0,
-  "pnl_usd": 62.11,
-  "return_pct": 69.01,
-  "return_1s_pct": 70.6
+  "win_rate": 0.6,
+  "avg_price": 0.473,
+  "staked_usd": 100.0,
+  "pnl_usd": 52.04,
+  "return_pct": 52.04,
+  "return_1s_pct": 53.48
  },
  "by_left": {
   "30": {
-   "trades": 3,
+   "trades": 4,
    "wins": 0,
    "win_rate": 0.0,
-   "avg_price": 0.1267,
-   "staked_usd": 30.0,
-   "pnl_usd": -31.31,
-   "return_pct": -104.37,
-   "return_1s_pct": -104.3
+   "avg_price": 0.31,
+   "staked_usd": 40.0,
+   "pnl_usd": -41.38,
+   "return_pct": -103.45,
+   "return_1s_pct": -103.38
   },
   "10": {
    "trades": 0
@@ -95,6 +95,31 @@
  },
  "first_trade_utc": "2026-11-27 14:04:30",
  "recent": [
+  {
+   "decided_utc": "2026-11-28 23:39:30",
+   "window_start": "1795908900",
+   "left": "30",
+   "side": "Up",
+   "p_model": "0.894",
+   "p_formula": "0.7411",
+   "edge": "0.028",
+   "price": "0.86",
+   "ask_size": "5.0",
+   "price_1s": "0.88",
+   "up_bid": "0.85",
+   "up_ask": "0.86",
+   "dn_bid": "0.14",
+   "dn_ask": "0.15",
+   "price_to_beat": "59365.45228728203",
+   "btc_price": "59365.74918676272",
+   "result": "Down",
+   "win": "0",
+   "shares": "11.6279",
+   "fee_usd": "0.07",
+   "pnl_usd": "-10.07",
+   "pnl_1s_usd": "-10.06",
+   "lag_s": "0.111"
+  },
   {
    "decided_utc": "2026-11-28 21:09:30",
    "window_start": "1795899900",
@@ -319,11 +344,12 @@
   "started_utc": "2026-11-28 17:50:04",
   "errors": [
    "2026-11-28 19:50:06 price feed connection: ConnectionClosedOK(Close(code=1001, reason='Going away'), Close(code=1001, reason='Going away'), True)",
-   "2026-11-28 21:50:09 price feed connection: ConnectionClosedOK(Close(code=1001, reason='Going away'), Close(code=1001, reason='Going away'), True)"
+   "2026-11-28 21:50:09 price feed connection: ConnectionClosedOK(Close(code=1001, reason='Going away'), Close(code=1001, reason='Going away'), True)",
+   "2026-11-28 23:50:13 price feed connection: ConnectionClosedOK(Close(code=1001, reason='Going away'), Close(code=1001, reason='Going away'), True)"
   ],
-  "decisions": 132,
-  "trades": 2,
-  "settled": 2,
+  "decisions": 144,
+  "trades": 3,
+  "settled": 3,
   "skipped": {},
   "model": {
    "trained_days": 73,
@@ -334,36 +360,36 @@
   "pending": 0,
   "awaiting_results": 0,
   "book_delay_s": {
-   "p50": 0.101,
-   "p95": 0.123,
-   "max": 0.155,
+   "p50": 0.097,
+   "p95": 0.122,
+   "max": 0.431,
    "n": 3000
   },
   "price_feed_gap_s": {
-   "p50": 1.067,
-   "p95": 1.451,
-   "max": 2.797,
+   "p50": 1.081,
+   "p95": 1.439,
+   "max": 11.808,
    "n": 600
   },
   "price_feed_obs_lag_s": {
-   "p50": 1.454,
-   "p95": 1.966,
-   "max": 2.402,
+   "p50": 1.41,
+   "p95": 2.081,
+   "max": 2.441,
    "n": 600
   },
   "price_feed_msgs": {
-   "crypto_prices_twap_sixty/list": 3,
-   "crypto_prices/list": 3,
-   "crypto_prices_chainlink": 19739,
-   "crypto_prices_twap_sixty": 19746
+   "crypto_prices_twap_sixty/list": 4,
+   "crypto_prices/list": 4,
+   "crypto_prices_chainlink": 21512,
+   "crypto_prices_twap_sixty": 21520
   },
-  "price_feed_last_obs_age_s": 2.0,
+  "price_feed_last_obs_age_s": 1.4,
   "load_avg": [
-   0.0,
-   0.01,
-   0.0
+   0.08,
+   0.05,
+   0.01
   ],
-  "price_feed_age_s": 0.8,
+  "price_feed_age_s": 0.3,
   "order_book_age_s": 0.0
  }
 }
