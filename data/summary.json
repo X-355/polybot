@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-11-29 15:24:20",
+ "updated_utc": "2026-11-29 15:54:22",
  "stake_per_trade_usd": 10.0,
  "fee_coef": 0.05,
  "edge": 0.02,
@@ -15,12 +15,12 @@
     "windows": 6
    },
    "activity": {
-    "windows": 458,
+    "windows": 464,
     "trades": 6,
-    "expected": 22.4,
-    "ratio": 0.27
+    "expected": 22.7,
+    "ratio": 0.26
    },
-   "text": "Collecting: 6 of 300 trades needed before any verdict. Activity check on 2026-12-11: 6 trades so far vs about 22 expected from the backtest."
+   "text": "Collecting: 6 of 300 trades needed before any verdict. Activity check on 2026-12-11: 6 trades so far vs about 23 expected from the backtest."
   },
   "conservative": {
    "mean": -1.0377,
@@ -49,9 +49,9 @@
   "excluded_trades": 6,
   "excluded_reason": "trades without a measured order-book delay (before 27 Nov 2026 ~16:00 UTC) or with delay over 2 s",
   "checks": {
-   "total": 1144,
+   "total": 1156,
    "trade": 6,
-   "no_trade": 910,
+   "no_trade": 922,
    "skipped": 228,
    "skipped_reasons": {
     "price feed stale": 228
@@ -407,7 +407,7 @@
    "2026-11-29 13:11:07 price feed connection: ConnectionClosedOK(Close(code=1001, reason='Going away'), Close(code=1001, reason='Going away'), True)",
    "2026-11-29 15:11:10 price feed connection: ConnectionClosedOK(Close(code=1001, reason='Going away'), Close(code=1001, reason='Going away'), True)"
   ],
-  "decisions": 516,
+  "decisions": 528,
   "trades": 5,
   "settled": 5,
   "skipped": {},
@@ -420,36 +420,36 @@
   "pending": 0,
   "awaiting_results": 0,
   "book_delay_s": {
-   "p50": 0.111,
-   "p95": 0.757,
-   "max": 0.925,
+   "p50": 0.116,
+   "p95": 0.371,
+   "max": 0.456,
    "n": 3000
   },
   "price_feed_gap_s": {
    "p50": 1.046,
-   "p95": 1.509,
-   "max": 2.314,
+   "p95": 1.472,
+   "max": 2.168,
    "n": 600
   },
   "price_feed_obs_lag_s": {
-   "p50": 1.482,
-   "p95": 2.015,
-   "max": 2.891,
+   "p50": 1.462,
+   "p95": 1.966,
+   "max": 2.547,
    "n": 600
   },
   "price_feed_msgs": {
    "crypto_prices_twap_sixty/list": 13,
    "crypto_prices/list": 13,
-   "crypto_prices_chainlink": 76697,
-   "crypto_prices_twap_sixty": 76699
+   "crypto_prices_chainlink": 78476,
+   "crypto_prices_twap_sixty": 78476
   },
-  "price_feed_last_obs_age_s": 2.2,
+  "price_feed_last_obs_age_s": 2.6,
   "load_avg": [
-   0.09,
+   0.04,
    0.05,
-   0.01
+   0.0
   ],
-  "price_feed_age_s": 0.4,
-  "order_book_age_s": 0.1
+  "price_feed_age_s": 0.5,
+  "order_book_age_s": 0.0
  }
 }
