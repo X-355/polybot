@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-11-29 18:54:37",
+ "updated_utc": "2026-11-29 19:24:40",
  "stake_per_trade_usd": 10.0,
  "fee_coef": 0.05,
  "edge": 0.02,
@@ -15,12 +15,12 @@
     "windows": 6
    },
    "activity": {
-    "windows": 501,
+    "windows": 507,
     "trades": 6,
-    "expected": 24.5,
+    "expected": 24.8,
     "ratio": 0.24
    },
-   "text": "Collecting: 6 of 300 trades needed before any verdict. Activity check on 2026-12-11: 6 trades so far vs about 24 expected from the backtest."
+   "text": "Collecting: 6 of 300 trades needed before any verdict. Activity check on 2026-12-11: 6 trades so far vs about 25 expected from the backtest."
   },
   "conservative": {
    "mean": -1.0377,
@@ -49,9 +49,9 @@
   "excluded_trades": 6,
   "excluded_reason": "trades without a measured order-book delay (before 27 Nov 2026 ~16:00 UTC) or with delay over 2 s",
   "checks": {
-   "total": 1229,
+   "total": 1241,
    "trade": 6,
-   "no_trade": 995,
+   "no_trade": 1007,
    "skipped": 228,
    "skipped_reasons": {
     "price feed stale": 228
@@ -406,9 +406,10 @@
    "2026-11-29 13:02:33 order book connection: ConnectionClosedError(None, None, None)",
    "2026-11-29 13:11:07 price feed connection: ConnectionClosedOK(Close(code=1001, reason='Going away'), Close(code=1001, reason='Going away'), True)",
    "2026-11-29 15:11:10 price feed connection: ConnectionClosedOK(Close(code=1001, reason='Going away'), Close(code=1001, reason='Going away'), True)",
-   "2026-11-29 17:11:13 price feed connection: ConnectionClosedOK(Close(code=1001, reason='Going away'), Close(code=1001, reason='Going away'), True)"
+   "2026-11-29 17:11:13 price feed connection: ConnectionClosedOK(Close(code=1001, reason='Going away'), Close(code=1001, reason='Going away'), True)",
+   "2026-11-29 19:11:17 price feed connection: ConnectionClosedOK(Close(code=1001, reason='Going away'), Close(code=1001, reason='Going away'), True)"
   ],
-  "decisions": 601,
+  "decisions": 613,
   "trades": 5,
   "settled": 5,
   "skipped": {},
@@ -421,36 +422,36 @@
   "pending": 0,
   "awaiting_results": 0,
   "book_delay_s": {
-   "p50": 0.101,
-   "p95": 0.129,
-   "max": 0.182,
+   "p50": 0.107,
+   "p95": 0.208,
+   "max": 0.378,
    "n": 3000
   },
   "price_feed_gap_s": {
-   "p50": 1.107,
-   "p95": 1.45,
-   "max": 2.009,
+   "p50": 1.047,
+   "p95": 1.512,
+   "max": 7.824,
    "n": 600
   },
   "price_feed_obs_lag_s": {
-   "p50": 1.451,
-   "p95": 1.965,
-   "max": 2.472,
+   "p50": 1.474,
+   "p95": 2.068,
+   "max": 2.62,
    "n": 600
   },
   "price_feed_msgs": {
-   "crypto_prices_twap_sixty/list": 14,
-   "crypto_prices/list": 14,
-   "crypto_prices_chainlink": 89190,
-   "crypto_prices_twap_sixty": 89183
+   "crypto_prices_twap_sixty/list": 15,
+   "crypto_prices/list": 15,
+   "crypto_prices_chainlink": 90973,
+   "crypto_prices_twap_sixty": 90967
   },
-  "price_feed_last_obs_age_s": 1.7,
+  "price_feed_last_obs_age_s": 2.1,
   "load_avg": [
-   0.04,
-   0.05,
-   0.01
+   0.0,
+   0.0,
+   0.0
   ],
-  "price_feed_age_s": 0.1,
+  "price_feed_age_s": 1.0,
   "order_book_age_s": 0.0
  }
 }
