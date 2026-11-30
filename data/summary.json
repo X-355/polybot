@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-11-30 00:55:06",
+ "updated_utc": "2026-11-30 01:25:08",
  "stake_per_trade_usd": 10.0,
  "fee_coef": 0.05,
  "edge": 0.02,
@@ -15,9 +15,9 @@
     "windows": 8
    },
    "activity": {
-    "windows": 573,
+    "windows": 579,
     "trades": 9,
-    "expected": 28.1,
+    "expected": 28.4,
     "ratio": 0.32
    },
    "text": "Collecting: 9 of 300 trades needed before any verdict. Activity check on 2026-12-11: 9 trades so far vs about 28 expected from the backtest."
@@ -49,9 +49,9 @@
   "excluded_trades": 6,
   "excluded_reason": "trades without a measured order-book delay (before 27 Nov 2026 ~16:00 UTC) or with delay over 2 s",
   "checks": {
-   "total": 1374,
+   "total": 1386,
    "trade": 9,
-   "no_trade": 1137,
+   "no_trade": 1149,
    "skipped": 228,
    "skipped_reasons": {
     "price feed stale": 228
@@ -494,7 +494,7 @@
    "2026-11-29 22:50:10 price feed silent for 15 s; reconnecting",
    "2026-11-30 00:50:11 price feed connection: ConnectionClosedOK(Close(code=1001, reason='Going away'), Close(code=1001, reason='Going away'), True)"
   ],
-  "decisions": 746,
+  "decisions": 758,
   "trades": 8,
   "settled": 8,
   "skipped": {},
@@ -507,36 +507,36 @@
   "pending": 0,
   "awaiting_results": 0,
   "book_delay_s": {
-   "p50": 0.106,
-   "p95": 0.172,
-   "max": 0.289,
+   "p50": 0.111,
+   "p95": 0.165,
+   "max": 0.194,
    "n": 3000
   },
   "price_feed_gap_s": {
-   "p50": 1.04,
-   "p95": 1.456,
-   "max": 5.004,
+   "p50": 1.034,
+   "p95": 1.558,
+   "max": 1.974,
    "n": 600
   },
   "price_feed_obs_lag_s": {
-   "p50": 1.459,
-   "p95": 1.965,
-   "max": 2.469,
+   "p50": 1.376,
+   "p95": 1.875,
+   "max": 2.439,
    "n": 600
   },
   "price_feed_msgs": {
    "crypto_prices_twap_sixty/list": 18,
    "crypto_prices/list": 18,
-   "crypto_prices_chainlink": 110581,
-   "crypto_prices_twap_sixty": 110581
+   "crypto_prices_chainlink": 112358,
+   "crypto_prices_twap_sixty": 112356
   },
-  "price_feed_last_obs_age_s": 2.5,
+  "price_feed_last_obs_age_s": 3.0,
   "load_avg": [
-   0.04,
-   0.05,
-   0.0
+   0.09,
+   0.07,
+   0.01
   ],
-  "price_feed_age_s": 1.1,
-  "order_book_age_s": 0.0
+  "price_feed_age_s": 0.5,
+  "order_book_age_s": 1.3
  }
 }
