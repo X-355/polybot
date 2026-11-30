@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-11-30 07:55:41",
+ "updated_utc": "2026-11-30 08:25:44",
  "stake_per_trade_usd": 10.0,
  "fee_coef": 0.05,
  "edge": 0.02,
@@ -15,9 +15,9 @@
     "windows": 10
    },
    "activity": {
-    "windows": 657,
+    "windows": 663,
     "trades": 11,
-    "expected": 32.2,
+    "expected": 32.5,
     "ratio": 0.34
    },
    "text": "Collecting: 11 of 300 trades needed before any verdict. Activity check on 2026-12-11: 11 trades so far vs about 32 expected from the backtest."
@@ -49,9 +49,9 @@
   "excluded_trades": 6,
   "excluded_reason": "trades without a measured order-book delay (before 27 Nov 2026 ~16:00 UTC) or with delay over 2 s",
   "checks": {
-   "total": 1542,
+   "total": 1554,
    "trade": 11,
-   "no_trade": 1303,
+   "no_trade": 1315,
    "skipped": 228,
    "skipped_reasons": {
     "price feed stale": 228
@@ -525,8 +525,6 @@
  "status": {
   "started_utc": "2026-11-28 17:50:04",
   "errors": [
-   "2026-11-28 23:50:13 price feed connection: ConnectionClosedOK(Close(code=1001, reason='Going away'), Close(code=1001, reason='Going away'), True)",
-   "2026-11-29 01:50:16 price feed connection: ConnectionClosedOK(Close(code=1001, reason='Going away'), Close(code=1001, reason='Going away'), True)",
    "2026-11-29 02:59:44 price feed silent for 15 s; reconnecting",
    "2026-11-29 03:45:38 price feed silent for 15 s; reconnecting",
    "2026-11-29 05:10:56 price feed silent for 15 s; reconnecting",
@@ -544,9 +542,11 @@
    "2026-11-30 02:09:21 price feed silent for 15 s; reconnecting",
    "2026-11-30 04:00:14 price feed silent for 15 s; reconnecting",
    "2026-11-30 05:50:12 order book connection: ConnectionClosedError(Close(code=1013, reason='slow consumer: send buffer full'), Close(code=1013, reason='slow consumer: send buffer full'), True)",
-   "2026-11-30 06:00:15 price feed connection: ConnectionClosedOK(Close(code=1001, reason='Going away'), Close(code=1001, reason='Going away'), True)"
+   "2026-11-30 06:00:15 price feed connection: ConnectionClosedOK(Close(code=1001, reason='Going away'), Close(code=1001, reason='Going away'), True)",
+   "2026-11-30 08:00:18 price feed connection: ConnectionClosedOK(Close(code=1001, reason='Going away'), Close(code=1001, reason='Going away'), True)",
+   "2026-11-30 08:02:18 price feed silent for 15 s; reconnecting"
   ],
-  "decisions": 914,
+  "decisions": 926,
   "trades": 10,
   "settled": 10,
   "skipped": {},
@@ -559,36 +559,36 @@
   "pending": 0,
   "awaiting_results": 0,
   "book_delay_s": {
-   "p50": 0.096,
-   "p95": 0.222,
-   "max": 0.435,
+   "p50": 0.135,
+   "p95": 0.235,
+   "max": 0.258,
    "n": 3000
   },
   "price_feed_gap_s": {
-   "p50": 1.012,
-   "p95": 1.535,
-   "max": 2.391,
+   "p50": 1.052,
+   "p95": 1.498,
+   "max": 2.383,
    "n": 600
   },
   "price_feed_obs_lag_s": {
-   "p50": 1.455,
-   "p95": 2.0,
-   "max": 2.297,
+   "p50": 1.424,
+   "p95": 2.035,
+   "max": 2.786,
    "n": 600
   },
   "price_feed_msgs": {
-   "crypto_prices_twap_sixty/list": 21,
-   "crypto_prices/list": 21,
-   "crypto_prices_chainlink": 135498,
-   "crypto_prices_twap_sixty": 135505
+   "crypto_prices_twap_sixty/list": 23,
+   "crypto_prices/list": 23,
+   "crypto_prices_chainlink": 137264,
+   "crypto_prices_twap_sixty": 137272
   },
-  "price_feed_last_obs_age_s": 2.7,
+  "price_feed_last_obs_age_s": 1.9,
   "load_avg": [
-   0.01,
-   0.04,
-   0.05
+   0.1,
+   0.11,
+   0.09
   ],
-  "price_feed_age_s": 0.7,
-  "order_book_age_s": 0.0
+  "price_feed_age_s": 0.3,
+  "order_book_age_s": 0.1
  }
 }
