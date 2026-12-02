@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-02 06:10:03",
+ "updated_utc": "2026-12-02 06:16:52",
  "started_utc": "2026-11-28 06:30:05",
  "paper_only": true,
  "rules": {
@@ -66,21 +66,19 @@
  },
  "recent": [],
  "status": {
-  "checks": 11480,
-  "skipped": 147,
+  "checks": 10,
+  "skipped": 7,
   "signals": 0,
   "skip_reasons": {
-   "bid/ask stale": 147
+   "bid/ask stale": 7
   },
-  "ws_msgs": 6578112,
-  "ws_reconnects": 1,
-  "last_msg_age_s": 0.0,
-  "median_candle_delay_s": 0.19,
+  "ws_msgs": 2010,
+  "ws_reconnects": 0,
+  "last_msg_age_s": 1.9,
+  "median_candle_delay_s": 0.24,
   "books": 10,
-  "process_started_utc": "2026-11-28 06:30:05",
-  "errors": [
-   "2026-11-30 07:04:08 ws: ConnectionClosedOK(Close(code=1001, reason=''), Close(code=1001, reason=''), True)"
-  ],
+  "process_started_utc": "2026-12-02 06:14:48",
+  "errors": [],
   "model_trained_to": "2026-10-31 23:35:00"
  }
 }
