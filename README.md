@@ -1,5 +1,11 @@
 # polybot
 
+> **Polymarket test stopped on 3 December 2026.** Polymarket withdrew the live price feed the bot used, and the
+> replacement needs wallet-derived API keys, which this paper-only project doesn't use. Before that, 14 trades
+> lost 59¢ per $1 (95% range −89¢ to −30¢) while buying the favourite broke even: no sign of an edge.
+> Full write-up: [research/results/polybot_final.md](research/results/polybot_final.md); frozen numbers: `data/final.json`.
+> The ALT/BTC bot and the funding carry tracker below are still running.
+
 A **paper-trading research bot** for Polymarket's 5-minute Bitcoin "Up or Down" markets.
 It has no wallet, no keys and places no orders: it only reads public market data and logs pretend $10 trades.
 

@@ -1,4 +1,7 @@
-name: Watchdog (alert if the bot stops reporting)
+name: Watchdog (alert if a bot stops reporting)
+# Polymarket bot: stopped 3 Dec 2026 (see research/results/polybot_final.md), no longer watched.
+# An open alert gets a reminder comment once a day (the 00:23 UTC run) while the problem lasts, so a long outage
+# can't go quiet just because its first alert is still open.
 on:
   schedule:
     - cron: "23 */2 * * *"
@@ -11,47 +14,46 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - env:
+      - name: ALT/BTC bot and carry tracker
+        env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          age=$(python3 -c "import json,datetime as d;u=json.load(open('data/summary.json'))['updated_utc'];t=d.datetime.strptime(u,'%Y-%m-%d %H:%M:%S').replace(tzinfo=d.timezone.utc);print(int((d.datetime.now(d.timezone.utc)-t).total_seconds()//60))")
-          echo "last report $age minutes ago"
-          open=$(gh issue list -R ${{ github.repository }} --label bot-down --state open --json number -q '.[0].number')
-          gh label create bot-down -R ${{ github.repository }} --color B60205 --description "Polybot stopped reporting" 2>/dev/null || true
-          if [ "$age" -gt 120 ]; then
+          watch() {  # name, summary file, label, server service
+            name=$1; file=$2; label=$3; svc=$4
+            [ -f "$file" ] || { echo "$name not reporting yet"; return; }
+            age=$(python3 -c "import json,datetime as d;u=json.load(open('$file'))['updated_utc'];t=d.datetime.strptime(u,'%Y-%m-%d %H:%M:%S').replace(tzinfo=d.timezone.utc);print(int((d.datetime.now(d.timezone.utc)-t).total_seconds()//60))")
+            echo "$name last report $age minutes ago"
+            gh label create "$label" -R ${{ github.repository }} --color B60205 --description "$name stopped reporting" 2>/dev/null || true
+            open=$(gh issue list -R ${{ github.repository }} --label "$label" --state open --json number -q '.[0].number')
+            if [ "$age" -gt 120 ]; then
+              if [ -z "$open" ]; then
+                gh issue create -R ${{ github.repository }} --label "$label" --title "$name has not reported for $age minutes" \
+                  --body "Publishes every 30-60 minutes. Check the Lightsail server (Mumbai) is Running; if it is, open its browser terminal and run: sudo systemctl status $svc --no-pager; sudo journalctl -u $svc -n 40 --no-pager"
+              elif [ "$(date -u +%H)" = "00" ]; then
+                gh issue comment "$open" -R ${{ github.repository }} --body "Still not reporting: last report $age minutes ago."
+              fi
+            elif [ -n "$open" ]; then
+              gh issue close "$open" -R ${{ github.repository }} --comment "Reporting again ($age minutes ago)."
+            fi
+          }
+          watch "ALT/BTC bot" data/altbtc/summary.json altbot-down altbot
+          watch "Carry tracker" data/carry/summary.json carry-down carrybot
+      - name: ALT/BTC bot blind (reporting, but its market data feed is down)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f data/altbtc/summary.json ] || exit 0
+          bad=$(python3 -c "import json;s=json.load(open('data/altbtc/summary.json')).get('status') or {};a=s.get('last_msg_age_s');print(1 if a is None or a>300 else 0)")
+          echo "ALT/BTC feed down: $bad"
+          gh label create altbot-blind -R ${{ github.repository }} --color D93F0B --description "ALT/BTC bot running without market data" 2>/dev/null || true
+          open=$(gh issue list -R ${{ github.repository }} --label altbot-blind --state open --json number -q '.[0].number')
+          if [ "$bad" = "1" ]; then
             if [ -z "$open" ]; then
-              gh issue create -R ${{ github.repository }} --label bot-down --title "Polybot has not reported for $age minutes" \
-                --body "The paper bot normally publishes every 30 minutes. Last report: $age minutes ago. Check the Lightsail server (Mumbai) is Running; if it is, open its browser terminal and run: sudo systemctl status polybot --no-pager; sudo journalctl -u polybot -n 40 --no-pager"
+              gh issue create -R ${{ github.repository }} --label altbot-blind --title "ALT/BTC bot has no live market data" \
+                --body "The bot is reporting but its Binance feed has been silent for over 5 minutes. See data/altbtc/summary.json status."
+            elif [ "$(date -u +%H)" = "00" ]; then
+              gh issue comment "$open" -R ${{ github.repository }} --body "Still without market data."
             fi
           elif [ -n "$open" ]; then
-            gh issue close "$open" -R ${{ github.repository }} --comment "Reporting again (last report $age minutes ago)."
-          fi
-      - name: ALT/BTC bot
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          [ -f data/altbtc/summary.json ] || { echo "ALT/BTC bot not reporting yet"; exit 0; }
-          age=$(python3 -c "import json,datetime as d;u=json.load(open('data/altbtc/summary.json'))['updated_utc'];t=d.datetime.strptime(u,'%Y-%m-%d %H:%M:%S').replace(tzinfo=d.timezone.utc);print(int((d.datetime.now(d.timezone.utc)-t).total_seconds()//60))")
-          echo "ALT/BTC last report $age minutes ago"
-          gh label create altbot-down -R ${{ github.repository }} --color B60205 --description "ALT/BTC bot stopped reporting" 2>/dev/null || true
-          open=$(gh issue list -R ${{ github.repository }} --label altbot-down --state open --json number -q '.[0].number')
-          if [ "$age" -gt 120 ]; then
-            [ -n "$open" ] || gh issue create -R ${{ github.repository }} --label altbot-down --title "ALT/BTC bot has not reported for $age minutes" \
-              --body "Publishes every 30 minutes. On the server run: sudo systemctl status altbot --no-pager; sudo journalctl -u altbot -n 40 --no-pager"
-          elif [ -n "$open" ]; then
-            gh issue close "$open" -R ${{ github.repository }} --comment "Reporting again ($age minutes ago)."
-          fi
-      - name: Polybot blind (reporting, but every recent check skipped)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          n=$(python3 -c "import csv;r=list(csv.DictReader(open('data/decisions.csv')))[-24:];print(sum(x['status'].startswith('skipped') for x in r) if len(r)==24 else 0)")
-          echo "skipped in the last 24 checks: $n"
-          gh label create bot-blind -R ${{ github.repository }} --color D93F0B --description "Polybot is running but skipping every check" 2>/dev/null || true
-          open=$(gh issue list -R ${{ github.repository }} --label bot-blind --state open --json number -q '.[0].number')
-          if [ "$n" -ge 24 ]; then
-            [ -n "$open" ] || gh issue create -R ${{ github.repository }} --label bot-blind --title "Polybot is skipping every check (stale data)" \
-              --body "The last 24 checks (about 1 hour) were all skipped. See data/summary.json status.errors and skipped reasons."
-          elif [ -n "$open" ]; then
-            gh issue close "$open" -R ${{ github.repository }} --comment "Checks are going through again."
+            gh issue close "$open" -R ${{ github.repository }} --comment "Market data is flowing again."
           fi

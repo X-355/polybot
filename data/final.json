@@ -1,0 +1,64 @@
+{
+ "state": "stopped",
+ "stopped_utc": "2026-12-03",
+ "reason": "Polymarket's old price feed (RTDS crypto_prices_chainlink) went silent on 2026-12-02 06:19 UTC; the replacement (PolyBolt) needs wallet-derived API credentials, which this paper-only project doesn't use.",
+ "verdict": "No official verdict (14 of 300 trades). Return per $1 -0.59 (95% range -0.89 to -0.30), entirely below zero; favourite control +0.06.",
+ "test": {
+  "rule": "Pre-registered (27 Nov 2026): no verdict before 300 settled trades. Trades are scored at the worse of the price at the signal and one second later, after Polymarket's taker fee. Edge confirmed only if the 95% interval of return per $1 (windows treated as clusters) is above zero AND beats always buying the favourite on the same windows. Interval below zero = no edge. Still unclear at 1000 trades = not proven, test ends. Added 28 Nov 2026 before further results: if on 2026-12-11 the bot has made fewer than a third of the trades the backtest predicts (4.9% of checked windows), the test stops early.",
+  "verdict": {
+   "state": "collecting",
+   "stats": {
+    "mean": -0.5919,
+    "lo": -0.8888,
+    "hi": -0.295,
+    "n": 14,
+    "windows": 13
+   },
+   "activity": {
+    "windows": 727,
+    "trades": 14,
+    "expected": 35.6,
+    "ratio": 0.39
+   },
+   "text": "Collecting: 14 of 300 trades needed before any verdict. Activity check on 2026-12-11: 14 trades so far vs about 36 expected from the backtest."
+  },
+  "conservative": {
+   "mean": -0.5919,
+   "lo": -0.8888,
+   "hi": -0.295,
+   "n": 14,
+   "windows": 13
+  },
+  "controls": {
+   "favourite": {
+    "mean": 0.0574,
+    "lo": -0.2274,
+    "hi": 0.3422,
+    "n": 14,
+    "windows": 13
+   },
+   "coin_flip": {
+    "mean": -0.1753,
+    "lo": -0.5602,
+    "hi": 0.2096,
+    "n": 14,
+    "windows": 13
+   }
+  },
+  "stake_fits_at_best_ask_pct": 50.0,
+  "excluded_trades": 6,
+  "excluded_reason": "trades without a measured order-book delay (before 27 Nov 2026 ~16:00 UTC) or with delay over 2 s",
+  "checks": {
+   "total": 3479,
+   "trade": 14,
+   "no_trade": 1439,
+   "skipped": 2026,
+   "skipped_reasons": {
+    "price feed stale": 2023,
+    "order book lagging": 1,
+    "no fresh order book": 2
+   }
+  }
+ },
+ "write_up": "research/results/polybot_final.md"
+}
