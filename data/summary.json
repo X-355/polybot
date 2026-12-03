@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-03 13:08:19",
+ "updated_utc": "2026-12-03 13:38:21",
  "stake_per_trade_usd": 10.0,
  "fee_coef": 0.05,
  "edge": 0.02,
@@ -49,12 +49,12 @@
   "excluded_trades": 6,
   "excluded_reason": "trades without a measured order-book delay (before 27 Nov 2026 ~16:00 UTC) or with delay over 2 s",
   "checks": {
-   "total": 3395,
+   "total": 3407,
    "trade": 14,
    "no_trade": 1439,
-   "skipped": 1942,
+   "skipped": 1954,
    "skipped_reasons": {
-    "price feed stale": 1939,
+    "price feed stale": 1951,
     "order book lagging": 1,
     "no fresh order book": 2
    }
@@ -602,32 +602,32 @@
  "status": {
   "started_utc": "2026-12-03 06:35:10",
   "errors": [
-   "2026-12-03 12:24:07 price feed silent for 15 s; reconnecting",
-   "2026-12-03 12:26:23 price feed silent for 15 s; reconnecting",
-   "2026-12-03 12:28:38 price feed silent for 15 s; reconnecting",
-   "2026-12-03 12:30:54 price feed silent for 15 s; reconnecting",
-   "2026-12-03 12:33:10 price feed silent for 15 s; reconnecting",
-   "2026-12-03 12:35:26 price feed silent for 15 s; reconnecting",
-   "2026-12-03 12:37:41 price feed silent for 15 s; reconnecting",
-   "2026-12-03 12:39:57 price feed silent for 15 s; reconnecting",
-   "2026-12-03 12:42:13 price feed silent for 15 s; reconnecting",
-   "2026-12-03 12:44:29 price feed silent for 15 s; reconnecting",
-   "2026-12-03 12:46:45 price feed silent for 15 s; reconnecting",
-   "2026-12-03 12:49:00 price feed silent for 15 s; reconnecting",
-   "2026-12-03 12:51:16 price feed silent for 15 s; reconnecting",
    "2026-12-03 12:53:32 price feed silent for 15 s; reconnecting",
    "2026-12-03 12:55:48 price feed silent for 15 s; reconnecting",
    "2026-12-03 12:58:03 price feed silent for 15 s; reconnecting",
    "2026-12-03 13:00:19 price feed silent for 15 s; reconnecting",
    "2026-12-03 13:02:35 price feed silent for 15 s; reconnecting",
    "2026-12-03 13:04:51 price feed silent for 15 s; reconnecting",
-   "2026-12-03 13:07:06 price feed silent for 15 s; reconnecting"
+   "2026-12-03 13:07:06 price feed silent for 15 s; reconnecting",
+   "2026-12-03 13:09:22 price feed silent for 15 s; reconnecting",
+   "2026-12-03 13:11:38 price feed silent for 15 s; reconnecting",
+   "2026-12-03 13:13:54 price feed silent for 15 s; reconnecting",
+   "2026-12-03 13:16:09 price feed silent for 15 s; reconnecting",
+   "2026-12-03 13:18:25 price feed silent for 15 s; reconnecting",
+   "2026-12-03 13:20:41 price feed silent for 15 s; reconnecting",
+   "2026-12-03 13:22:57 price feed silent for 15 s; reconnecting",
+   "2026-12-03 13:25:12 price feed silent for 15 s; reconnecting",
+   "2026-12-03 13:27:28 price feed silent for 15 s; reconnecting",
+   "2026-12-03 13:29:44 price feed silent for 15 s; reconnecting",
+   "2026-12-03 13:32:00 price feed silent for 15 s; reconnecting",
+   "2026-12-03 13:34:15 price feed silent for 15 s; reconnecting",
+   "2026-12-03 13:36:31 price feed silent for 15 s; reconnecting"
   ],
   "decisions": 0,
   "trades": 0,
   "settled": 0,
   "skipped": {
-   "price feed stale": 156
+   "price feed stale": 168
   },
   "model": {
    "trained_days": 73,
@@ -638,21 +638,21 @@
   "pending": 0,
   "awaiting_results": 0,
   "book_delay_s": {
-   "p50": 0.106,
-   "p95": 0.13,
-   "max": 0.395,
+   "p50": 0.101,
+   "p95": 0.177,
+   "max": 0.421,
    "n": 3000
   },
   "price_feed_gap_s": null,
   "price_feed_obs_lag_s": null,
   "price_feed_msgs": {
-   "none": 178
+   "none": 191
   },
   "price_feed_last_obs_age_s": null,
   "load_avg": [
-   0.08,
-   0.09,
-   0.05
+   0.04,
+   0.03,
+   0.0
   ],
   "price_feed_age_s": null,
   "order_book_age_s": 0.0
