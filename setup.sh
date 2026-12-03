@@ -11,26 +11,11 @@ REQ=$(sha256sum requirements.txt | cut -c1-16)
 if [ "$(cat $STATE/req 2>/dev/null)" != "$REQ" ]; then
   "$VENV/bin/pip" install -q --upgrade pip && "$VENV/bin/pip" install -q -r requirements.txt && echo "$REQ" > $STATE/req
 fi
-UNIT=/etc/systemd/system/polybot.service
-cat > /tmp/polybot.service <<UNITEOF
-[Unit]
-Description=Polybot paper-trading research bot (no real money)
-After=network-online.target
-Wants=network-online.target
-[Service]
-WorkingDirectory=$REPO
-Environment=POLYBOT_DATA=/opt/polybot/data
-ExecStart=$VENV/bin/python -u bot.py
-Restart=always
-RestartSec=15
-MemoryMax=700M
-[Install]
-WantedBy=multi-user.target
-UNITEOF
-if ! cmp -s /tmp/polybot.service $UNIT; then cp /tmp/polybot.service $UNIT; systemctl daemon-reload; systemctl enable -q polybot; fi
-CODE=$(cat *.py requirements.txt model/* 2>/dev/null | sha256sum | cut -c1-16)
-if [ "$(cat $STATE/code 2>/dev/null)" != "$CODE" ] || ! systemctl is-active -q polybot; then
-  systemctl restart polybot && echo "$CODE" > $STATE/code
+# ---- Polymarket paper bot: STOPPED 3 Dec 2026 (see research/results/polybot_final.md) ----
+# Polymarket withdrew the price feed it used; the test is over. Keep it switched off, even if someone starts it by
+# hand, so this script (which runs every 10 minutes) can never bring it back. Its files stay for the record.
+if systemctl is-active -q polybot 2>/dev/null || systemctl is-enabled -q polybot 2>/dev/null; then
+  systemctl disable --now polybot || true
 fi
 
 # ---- ALT/BTC paper bot (separate service, same venv) ----
