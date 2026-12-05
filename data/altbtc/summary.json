@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-04 23:32:08",
+ "updated_utc": "2026-12-05 00:02:10",
  "started_utc": "2026-11-28 06:30:05",
  "paper_only": true,
  "rules": {
@@ -26,32 +26,30 @@
   "verdict_rule": "edge if 95% CI of mean net per trade (clustered by candle) is above 0; no edge if below 0"
  },
  "verdict": "collecting",
- "days_running": 6.71,
+ "days_running": 6.73,
  "expected_trades_so_far": 1.9,
  "result": {
-  "trades": 8,
-  "mean_net_pct": 1.5482,
+  "trades": 9,
+  "mean_net_pct": 1.5508,
   "win_rate": 1.0,
   "ci95_pct": [
-   0.5786,
-   2.5178
+   0.9828,
+   2.1189
   ],
-  "total_btc": 0.001239
+  "total_btc": 0.001396
  },
  "coin_flip_control": {
-  "trades": 8,
-  "mean_net_pct": 0.7081,
-  "win_rate": 0.75,
+  "trades": 9,
+  "mean_net_pct": 0.8041,
+  "win_rate": 0.7778,
   "ci95_pct": [
-   0.2163,
-   1.1999
+   0.1354,
+   1.4728
   ],
-  "total_btc": 0.000566
+  "total_btc": 0.000724
  },
- "open_positions": [
-  "SOLBTC"
- ],
- "stake_fits_share": 0.75,
+ "open_positions": [],
+ "stake_fits_share": 0.667,
  "backtest_expectation": {
   "trades": 290,
   "per_day": 0.28,
@@ -228,17 +226,35 @@
    "net_pct": "0.7545",
    "coin_side": "1",
    "coin_net_pct": "0.7545"
+  },
+  {
+   "opened_utc": "2026-12-04 23:25:00",
+   "pair": "SOLBTC",
+   "side": "sell alt",
+   "pred_pct": "-0.3334",
+   "threshold_pct": "0.3078",
+   "candle_open_utc": "2026-12-04 23:20",
+   "btc_feature_ok": "True",
+   "spread_pct": "0.0157",
+   "stake_fits": "False",
+   "closed_utc": "2026-12-04 23:40:01",
+   "entry": "0.0012726",
+   "exit": "0.0012504",
+   "exit_book_age_s": "0.0",
+   "net_pct": "1.572",
+   "coin_side": "-1",
+   "coin_net_pct": "1.572"
   }
  ],
  "status": {
-  "checks": 2050,
-  "skipped": 26,
+  "checks": 2110,
+  "skipped": 28,
   "signals": 9,
   "skip_reasons": {
    "bid/ask stale": 1,
-   "position already open": 25
+   "position already open": 27
   },
-  "ws_msgs": 5115462,
+  "ws_msgs": 5400202,
   "ws_reconnects": 0,
   "last_msg_age_s": 0.0,
   "median_candle_delay_s": 0.18,
