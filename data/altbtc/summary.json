@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-08 21:49:58",
+ "updated_utc": "2026-12-08 22:20:01",
  "started_utc": "2026-11-28 06:30:05",
  "paper_only": true,
  "rules": {
@@ -26,7 +26,7 @@
   "verdict_rule": "edge if 95% CI of mean net per trade (clustered by candle) is above 0; no edge if below 0"
  },
  "verdict": "collecting",
- "days_running": 10.64,
+ "days_running": 10.66,
  "expected_trades_so_far": 3.0,
  "result": {
   "trades": 9,
@@ -247,16 +247,16 @@
   }
  ],
  "status": {
-  "checks": 1800,
-  "skipped": 2,
+  "checks": 1870,
+  "skipped": 3,
   "signals": 0,
   "skip_reasons": {
-   "bid/ask stale": 2
+   "bid/ask stale": 3
   },
-  "ws_msgs": 1885930,
+  "ws_msgs": 1908204,
   "ws_reconnects": 2,
-  "last_msg_age_s": 0.5,
-  "median_candle_delay_s": 0.19,
+  "last_msg_age_s": 0.3,
+  "median_candle_delay_s": 0.21,
   "books": 10,
   "process_started_utc": "2026-12-08 06:46:44",
   "errors": [
