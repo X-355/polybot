@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-10 06:22:32",
+ "updated_utc": "2026-12-10 06:48:12",
  "started_utc": "2026-11-28 06:30:05",
  "paper_only": true,
  "rules": {
@@ -26,7 +26,7 @@
   "verdict_rule": "edge if 95% CI of mean net per trade (clustered by candle) is above 0; no edge if below 0"
  },
  "verdict": "collecting",
- "days_running": 11.99,
+ "days_running": 12.01,
  "expected_trades_so_far": 3.4,
  "result": {
   "trades": 9,
@@ -247,22 +247,17 @@
   }
  ],
  "status": {
-  "checks": 5710,
-  "skipped": 21,
+  "checks": 0,
+  "skipped": 0,
   "signals": 0,
-  "skip_reasons": {
-   "bid/ask stale": 21
-  },
-  "ws_msgs": 5669062,
-  "ws_reconnects": 2,
-  "last_msg_age_s": 0.1,
-  "median_candle_delay_s": 0.2,
+  "skip_reasons": {},
+  "ws_msgs": 2421,
+  "ws_reconnects": 0,
+  "last_msg_age_s": 0.4,
+  "median_candle_delay_s": null,
   "books": 10,
-  "process_started_utc": "2026-12-08 06:46:44",
-  "errors": [
-   "2026-12-08 12:39:04 ws: ConnectionClosedOK(Close(code=1001, reason=''), Close(code=1001, reason=''), True)",
-   "2026-12-08 13:01:06 ws: ConnectionClosedOK(Close(code=1001, reason=''), Close(code=1001, reason=''), True)"
-  ],
+  "process_started_utc": "2026-12-10 06:46:09",
+  "errors": [],
   "model_trained_to": "2026-10-31 23:35:00"
  }
 }
