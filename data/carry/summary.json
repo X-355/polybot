@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-12-26 20:15:19",
+ "updated_utc": "2026-12-26 21:15:23",
  "paper_only": true,
  "opened_utc": "2026-11-28 07:00:04",
- "days": 28.55,
+ "days": 28.59,
  "rules": {
   "notional_usd": 10000.0,
   "capital_usd": 20000.0,
@@ -10,19 +10,19 @@
   "futures_fee_pct": 0.05,
   "note": "long BTC spot + short the same BTC on the perpetual; never rebalanced; marked at the prices you could close at"
  },
- "btc_price": 49388.1,
+ "btc_price": 49403.01,
  "qty_btc": 0.167363,
  "spot_entry": 59750.24,
  "perp_entry": 59725.8,
  "funding_received_usd": 29.06,
  "funding_payments": 86,
  "negative_payments": 16,
- "hedge_pnl_usd": 0.46,
- "fees_usd": 27.39,
- "net_if_closed_now_usd": 2.13,
- "net_on_capital_pct": 0.011,
- "funding_annualised_on_notional_pct": 3.72,
- "funding_annualised_on_capital_pct": 1.86,
+ "hedge_pnl_usd": -0.94,
+ "fees_usd": 27.4,
+ "net_if_closed_now_usd": 0.72,
+ "net_on_capital_pct": 0.004,
+ "funding_annualised_on_notional_pct": 3.71,
+ "funding_annualised_on_capital_pct": 1.85,
  "short_margin_used_pct": 0.0,
  "backtest": {
   "btc_always_on_net_on_capital_pct_by_year": {
